@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540"
+     role="img" aria-labelledby="title desc">
+  <title id="title">해 하나에서 해집합 전체로</title>
+  <desc id="desc">왼쪽에서 원점 O에서 p로 간 뒤 파란 벡터 vₕ만큼 가면 해 w에 도달한다.
+    오른쪽에서 아래 평면의 O, v₁, v₂를 똑같이 p만큼 옮기면 위 평면의 p, w₁, w₂가 된다.</desc>
+  <defs>
+    <marker id="orange" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14"
+            refX="20" refY="7" orient="auto">
+      <path d="M0 0 15 7 0 14 3 7Z" fill="#cc530e"/>
+    </marker>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14"
+            refX="20" refY="7" orient="auto">
+      <path d="M0 0 15 7 0 14 3 7Z" fill="#205ec6"/>
+    </marker>
+    <marker id="green" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14"
+            refX="32" refY="7" orient="auto">
+      <path d="M0 0 15 7 0 14 3 7Z" fill="#007665"/>
+    </marker>
+
+    <path id="plane" d="M26 342 312 284 394 396 108 454Z" stroke-linejoin="round" stroke-width="1.6"/>
+    <g id="planes">
+      <use href="#plane" fill="#e8f1ff" stroke="#7298cf"/>
+      <use href="#plane" transform="translate(33 -202)" fill="#ddf6ef" stroke="#46a695"/>
+      <text x="54" y="111" fill="#006959"><tspan font-weight="normal" font-style="italic">A</tspan>x = b</text>
+      <text x="22" y="313" fill="#21539a"><tspan font-weight="normal" font-style="italic">A</tspan>x = 0</text>
+    </g>
+    <!-- The same displacement p = (33, -202) in both projections. -->
+    <path id="shift" d="M0 0 33 -202" fill="none" stroke="#cc530e"
+          stroke-width="4" marker-end="url(#orange)"/>
+    <g id="base">
+      <use href="#shift" x="121" y="389"/>
+      <circle cx="121" cy="389" r="5.5" fill="#1c2c43"/>
+      <circle cx="154" cy="187" r="5.5" fill="#cc530e"/>
+      <text x="99" y="418" font-style="italic" font-weight="normal">O</text>
+      <text x="128" y="178" fill="#b54508">p</text>
+    </g>
+    <g id="pair">
+      <use href="#shift"/>
+      <circle r="5.5" fill="#205ec6"/>
+      <circle cx="33" cy="-202" r="5.5" fill="#007665"/>
+    </g>
+  </defs>
+
+  <rect width="900" height="540" fill="white"/>
+  <path d="M450 26V516" stroke="#dae2ea" stroke-width="1.5"/>
+  <g font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"
+     font-size="24" font-weight="700" fill="#1c2c43">
+    <text x="29" y="46">① 벡터를 더해 해 하나 구하기</text>
+    <text x="479" y="46">② 모든 점을 같은 만큼 옮기기</text>
+  </g>
+
+  <g font-family="Georgia,'Times New Roman',serif" font-size="25" font-weight="bold" fill="#1c2c43">
+    <g>
+      <use href="#planes"/>
+      <path d="M121 389 154 187 328 142 295 344Z" fill="#4877b9" opacity=".08"/>
+      <path d="M295 344 328 142" stroke="#97a9be" stroke-width="2" stroke-dasharray="5 6"/>
+      <path d="M121 389 328 142" stroke="#007665" stroke-width="4" marker-end="url(#green)"/>
+      <g stroke="#205ec6" stroke-width="4" marker-end="url(#blue)">
+        <path d="M121 389 295 344"/>
+        <path d="M154 187 328 142"/>
+      </g>
+      <use href="#base"/>
+      <circle cx="295" cy="344" r="5.5" fill="#205ec6"/>
+      <circle cx="328" cy="142" r="5.5" fill="#007665"/>
+      <g fill="#174fa9">
+        <text x="196" y="349">v<tspan dy="6" font-size="17" font-weight="normal" font-style="italic">h</tspan></text>
+        <text x="229" y="147">v<tspan dy="6" font-size="17" font-weight="normal" font-style="italic">h</tspan></text>
+      </g>
+      <text x="338" y="134" fill="#006959">w</text>
+      <text x="225" y="506" font-size="29" text-anchor="middle"><tspan fill="#006959">w</tspan> = <tspan fill="#b54508">p</tspan> + <tspan fill="#174fa9">v<tspan dy="7" font-size="20" font-weight="normal" font-style="italic">h</tspan></tspan></text>
+    </g>
+
+    <g transform="translate(450 0)">
+      <use href="#planes"/>
+      <g fill="none" stroke-width="2.2" stroke-dasharray="5 5">
+        <path d="M121 389 214 328 318 374Z" stroke="#638cc8"/>
+        <path d="M154 187 247 126 351 172Z" stroke="#359d8b"/>
+      </g>
+      <use href="#base"/>
+      <use href="#pair" x="214" y="328"/>
+      <use href="#pair" x="318" y="374"/>
+      <g fill="#174fa9">
+        <text x="172" y="332">v<tspan dy="6" font-size="17">1</tspan></text>
+        <text x="328" y="389">v<tspan dy="6" font-size="17">2</tspan></text>
+      </g>
+      <g fill="#006959">
+        <text x="196" y="132">w<tspan dy="6" font-size="17">1</tspan></text>
+        <text x="361" y="185">w<tspan dy="6" font-size="17">2</tspan></text>
+      </g>
+      <g fill="#b54508">
+        <text x="112" y="274">p</text>
+        <text x="244" y="263">p</text>
+        <text x="348" y="267">p</text>
+      </g>
+      <text x="121" y="506" text-anchor="middle"><tspan fill="#006959">w<tspan dy="6" font-size="17">1</tspan></tspan><tspan dy="-6"> = </tspan><tspan fill="#b54508">p</tspan> + <tspan fill="#174fa9">v<tspan dy="6" font-size="17">1</tspan></tspan></text>
+      <text x="329" y="506" text-anchor="middle"><tspan fill="#006959">w<tspan dy="6" font-size="17">2</tspan></tspan><tspan dy="-6"> = </tspan><tspan fill="#b54508">p</tspan> + <tspan fill="#174fa9">v<tspan dy="6" font-size="17">2</tspan></tspan></text>
+    </g>
+  </g>
+</svg>
