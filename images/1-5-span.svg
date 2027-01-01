@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="800" viewBox="0 0 900 800"
+     role="img" aria-labelledby="title desc">
+  <title id="title">벡터가 만드는 직선, 평면, 공간</title>
+  <desc id="desc">위쪽에서 (1, 1)과 (2, 2)는 직선 y = x만 만들지만, 한 직선 위에 놓이지 않는 두 벡터는 평면 전체를 만든다.
+    아래쪽에서 주황색 벡터가 두 벡터의 합이면 여전히 같은 평면에 머문다.
+    평면 밖으로 향하면 그 벡터의 계수를 바꿔 평면을 위아래로 옮기며 공간 전체를 채울 수 있다.</desc>
+  <defs>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14"
+            refX="16" refY="7" orient="auto">
+      <path d="M0 0 16 7 0 14 3 7Z" fill="#205ec6"/>
+    </marker>
+    <marker id="green" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14"
+            refX="16" refY="7" orient="auto">
+      <path d="M0 0 16 7 0 14 3 7Z" fill="#007665"/>
+    </marker>
+    <marker id="orange" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14"
+            refX="16" refY="7" orient="auto">
+      <path d="M0 0 16 7 0 14 3 7Z" fill="#cc530e"/>
+    </marker>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0H48" fill="none" stroke="#a9bfd9" stroke-width="1.5"/>
+    </pattern>
+    <g id="axes">
+      <path d="M-180 -124H180V124H-180Z" fill="url(#grid)"/>
+      <path d="M-180 0H178M0 124V-122" stroke="#8294a9" stroke-width="1.7"/>
+      <path d="M181 0 170 -5V5Z M0 -125 -5 -114H5Z" fill="#8294a9"/>
+      <g font-style="italic" font-size="21" font-weight="normal" fill="#4c607b">
+        <text x="164" y="22">x</text>
+        <text x="-21" y="-106">y</text>
+      </g>
+    </g>
+    <g id="origin">
+      <circle r="4.8" fill="#1c2c43"/>
+      <text x="8" y="24" font-size="21" font-weight="normal" font-style="italic">O</text>
+    </g>
+    <!-- Project the square grid along v₁ = (90, 27) and v₂ = (−66, 33) in screen coordinates. -->
+    <g id="plane" transform="matrix(30 9 -22 11 0 0)">
+      <rect x="-3.5" y="-3.5" width="7" height="7" fill="currentColor" stroke="none"/>
+      <path d="M-3 -3.5V3.5M-2 -3.5V3.5M-1 -3.5V3.5M0 -3.5V3.5M1 -3.5V3.5M2 -3.5V3.5M3 -3.5V3.5
+               M-3.5 -3H3.5M-3.5 -2H3.5M-3.5 -1H3.5M-3.5 0H3.5M-3.5 1H3.5M-3.5 2H3.5M-3.5 3H3.5"
+            fill="none" stroke-width=".045" stroke-opacity=".6"/>
+      <rect x="-3.5" y="-3.5" width="7" height="7" fill="none" stroke-width=".09"/>
+    </g>
+    <g id="pair">
+      <path d="M0 0 90 27" stroke="#205ec6" stroke-width="4.5" marker-end="url(#blue)"/>
+      <path d="M0 0 -66 33" stroke="#007665" stroke-width="4.5" marker-end="url(#green)"/>
+      <text x="94" y="22" fill="#174fa9">v₁</text>
+      <text x="-100" y="29" fill="#006959">v₂</text>
+      <circle r="4.8" fill="#1c2c43"/>
+    </g>
+    <!-- Only the back edges between the two projected intersections are hidden. -->
+    <path id="hidden-edges" d="M-87 -40.5 -28 -70 87 -35.5"
+          fill="none" stroke-width="2" stroke-dasharray="6 5"/>
+  </defs>
+
+  <rect width="900" height="800" fill="white"/>
+  <path d="M450 22V778M24 382H876" stroke="#dae2ea" stroke-width="1.5"/>
+  <g font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"
+     font-size="24" font-weight="700" fill="#1c2c43" text-anchor="middle">
+    <text x="225" y="40"><tspan fill="#205ec6">2D</tspan>　직선 하나</text>
+    <text x="675" y="40"><tspan fill="#205ec6">2D</tspan>　평면 전체</text>
+    <text x="225" y="425"><tspan fill="#205ec6">3D</tspan>　여전히 같은 평면</text>
+    <text x="675" y="425"><tspan fill="#205ec6">3D</tspan>　공간 전체</text>
+  </g>
+  <g font-family="Georgia,'Times New Roman',serif" font-size="25" font-weight="bold" fill="#1c2c43">
+    <g transform="translate(225 188)">
+      <use href="#axes"/>
+      <path d="M-124 124 124 -124" stroke="#7689a3" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="M0 0 96 -96" stroke="#007665" stroke-width="5" marker-end="url(#green)"/>
+      <path d="M0 0 48 -48" stroke="#205ec6" stroke-width="5" marker-end="url(#blue)"/>
+      <use href="#origin"/>
+      <text x="59" y="-28" fill="#174fa9">(1, 1)</text>
+      <text x="106" y="-76" fill="#006959">(2, 2)</text>
+      <text y="164" text-anchor="middle" font-style="italic" font-weight="normal">y = x</text>
+    </g>
+    <g transform="translate(675 188)">
+      <rect x="-180" y="-124" width="360" height="248" fill="#e8f1ff"/>
+      <use href="#axes"/>
+      <path d="M-48 -48 48 -96 96 -48" fill="none" stroke="#6985a8" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M0 0 96 -48" stroke="#205ec6" stroke-width="4.5" marker-end="url(#blue)"/>
+      <path d="M0 0 -48 -48" stroke="#007665" stroke-width="4.5" marker-end="url(#green)"/>
+      <use href="#origin"/>
+      <circle cx="48" cy="-96" r="4.5" fill="#1c2c43"/>
+      <text x="106" y="-44" fill="#174fa9">v₁</text>
+      <text x="-83" y="-45" fill="#006959">v₂</text>
+      <text x="60" y="-92">v₁ + v₂</text>
+      <text y="164" text-anchor="middle">Span{<tspan fill="#174fa9">v₁</tspan>, <tspan fill="#006959">v₂</tspan>} = ℝ²</text>
+    </g>
+    <g transform="translate(225 590)">
+      <use href="#plane" color="#e8f1ff" stroke="#7298cf"/>
+      <path d="M-66 33 24 60 90 27" fill="none" stroke="#526f93" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M0 0 24 60" stroke="#cc530e" stroke-width="4.5" marker-end="url(#orange)"/>
+      <use href="#pair"/>
+      <text x="-9" y="-12" font-style="italic" font-size="21" font-weight="normal">O</text>
+      <text x="32" y="82" fill="#b54508">v₃</text>
+      <text y="174" text-anchor="middle"><tspan fill="#b54508">v₃</tspan> = <tspan fill="#174fa9">v₁</tspan> + <tspan fill="#006959">v₂</tspan></text>
+    </g>
+    <g transform="translate(675 590)">
+      <use href="#plane" y="76" color="#ddf6ef" stroke="#46a695" opacity=".65"/>
+      <path d="M-182 83V-69M182 69V-83" stroke="#71b5a9" stroke-width="1.6" stroke-dasharray="5 5"/>
+      <use href="#plane" color="#e8f1ff" stroke="#7298cf"/>
+      <use href="#hidden-edges" y="76" stroke="#409a8a"/>
+      <use href="#plane" y="-76" color="#e9f9f5" stroke="#87c5ba"/>
+      <use href="#hidden-edges" stroke="#547fb9"/>
+      <path d="M0 76V-126" stroke="#cc530e" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M0 0V-76" stroke="#cc530e" stroke-width="4.5" marker-end="url(#orange)"/>
+      <circle cy="76" r="4" fill="#cc530e"/>
+      <use href="#pair"/>
+      <text x="-22" y="30" font-style="italic" font-size="21" font-weight="normal">O</text>
+      <text x="12" y="-80" fill="#b54508">v₃</text>
+      <text y="174" text-anchor="middle">Span{<tspan fill="#174fa9">v₁</tspan>, <tspan fill="#006959">v₂</tspan>, <tspan fill="#b54508">v₃</tspan>} = ℝ³</text>
+    </g>
+  </g>
+</svg>
